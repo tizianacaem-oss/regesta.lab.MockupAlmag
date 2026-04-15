@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALMAG — Dashboard Direzionale</title>
+<style>
+  /* ═══════════════════════════════════════════════════════════
+     ALMAG DASHBOARD DIREZIONALE — MOCKUP BOARD
+     Palette ispirata al sito almag.it:
+       Navy #1B2A4A    (sfondo header, sidebar)
+       Ottone #C9A84C  (accenti, icone attive)
+       Grigio scuro #2D3748 (card background)
+       Grigio medio #4A5568 (testi secondari)
+       Bianco #F7FAFC  (sfondo principale)
+       Verde #38A169   (positivo / target OK)
+       Rosso #E53E3E   (negativo / alert)
+       Ambra #D69E2E   (warning)
+     ═══════════════════════════════════════════════════════════ */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: #F0F4F8;
+    color: #2D3748;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #1B2A4A 0%, #243B6A 100%);
+    color: #fff;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-brand .logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #C9A84C;
+  }
+  .header-brand .logo-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .header-nav {
+    display: flex;
+    gap: 6px;
+  }
+  .header-nav .nav-btn {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.7);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .header-nav .nav-btn.active {
+    background: #C9A84C;
+    color: #1B2A4A;
+    font-weight: 600;
+    border-color: #C9A84C;
+  }
+  .header-nav .nav-btn:hover:not(.active) {
+    background: rgba(255,255,255,.15);
+    color: #fff;
+  }
+  .header-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .filter-select {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .last-update {
+    font-size: 10px;
+    color: rgba(255,255,255,.4);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 24px 28px;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1B2A4A;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin: 28px 0 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #C9A84C 0%, transparent 100%);
+  }
+  .section-title .section-icon {
+    width: 20px;
+    height: 20px;
+    background: #C9A84C;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #1B2A4A;
+    font-weight: 800;
+  }
+
+  /* ─── HERO KPI ROW ─── */
+  .hero-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .hero-card {
+    background: linear-gradient(135deg, #1B2A4A 0%, #243B6A 100%);
+    border-radius: 12px;
+    padding: 20px 22px 18px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(27,42,74,.3);
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: rgba(201,168,76,.12);
+    border-radius: 50%;
+  }
+  .hero-card .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 8px;
+  }
+  .hero-card .kpi-value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #C9A84C;
+  }
+  .hero-card .kpi-unit {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(201,168,76,.7);
+    margin-left: 4px;
+  }
+  .hero-card .kpi-delta {
+    margin-top: 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-card .kpi-delta.positive { color: #68D391; }
+  .hero-card .kpi-delta.negative { color: #FC8181; }
+  .hero-card .kpi-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,.35);
+    margin-top: 4px;
+  }
+  .hero-card .sparkline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    opacity: .15;
+  }
+
+  /* ─── AREA STRIP ─── */
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .area-column {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+  }
+  .area-header {
+    padding: 14px 18px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid;
+  }
+  .area-header.finance { border-color: #1B2A4A; }
+  .area-header.vendite { border-color: #C9A84C; }
+  .area-header.acquisti { border-color: #4299E1; }
+  .area-header.magazzini { border-color: #38A169; }
+
+  .area-header .area-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .area-header.finance .area-name { color: #1B2A4A; }
+  .area-header.vendite .area-name { color: #C9A84C; }
+  .area-header.acquisti .area-name { color: #4299E1; }
+  .area-header.magazzini .area-name { color: #38A169; }
+
+  .area-header .area-icon {
+    font-size: 18px;
+    opacity: .6;
+  }
+  .area-header .drill-link {
+    font-size: 10px;
+    color: #A0AEC0;
+    text-decoration: none;
+    border: 1px solid #E2E8F0;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .area-header .drill-link:hover {
+    background: #EDF2F7;
+    color: #2D3748;
+  }
+
+  .area-body {
+    padding: 14px 18px 18px;
+  }
+  .mini-kpi {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 0;
+    border-bottom: 1px solid #F0F4F8;
+  }
+  .mini-kpi:last-child { border-bottom: none; }
+  .mini-kpi .mk-label {
+    font-size: 11px;
+    color: #718096;
+    max-width: 55%;
+  }
+  .mini-kpi .mk-right {
+    text-align: right;
+  }
+  .mini-kpi .mk-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2D3748;
+  }
+  .mini-kpi .mk-delta {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  .mk-delta.positive { color: #38A169; }
+  .mk-delta.negative { color: #E53E3E; }
+  .mk-delta.neutral  { color: #A0AEC0; }
+
+  /* Mini chart placeholder */
+  .mini-chart {
+    margin-top: 12px;
+    background: #F7FAFC;
+    border-radius: 8px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #A0AEC0;
+    border: 1px dashed #E2E8F0;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-chart .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 60px;
+    padding: 0 12px;
+  }
+  .chart-bar {
+    width: 14px;
+    border-radius: 3px 3px 0 0;
+    transition: height .3s;
+  }
+
+  /* ─── TREND ROW ─── */
+  .trend-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .trend-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    border: 1px solid #E2E8F0;
+  }
+  .trend-card .tc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4A5568;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .trend-chart-placeholder {
+    height: 160px;
+    background: #F7FAFC;
+    border-radius: 8px;
+    border: 1px dashed #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .trend-chart-placeholder .chart-type {
+    font-size: 10px;
+    color: #A0AEC0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* SVG sparklines */
+  .svg-line {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  /* ─── BOTTOM ROW ─── */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .bottom-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    border: 1px solid #E2E8F0;
+  }
+  .bottom-card .bc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4A5568;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .table-mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .table-mini th {
+    text-align: left;
+    font-weight: 600;
+    color: #A0AEC0;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .table-mini td {
+    padding: 8px 8px;
+    border-bottom: 1px solid #F7FAFC;
+    color: #4A5568;
+  }
+  .table-mini .val { font-weight: 600; color: #2D3748; text-align: right; }
+  .table-mini .alert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .alert-dot.green { background: #38A169; }
+  .alert-dot.amber { background: #D69E2E; }
+  .alert-dot.red   { background: #E53E3E; }
+
+  /* gauge placeholder */
+  .gauge-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0;
+  }
+  .gauge {
+    width: 100px;
+    height: 100px;
+    position: relative;
+  }
+  .gauge svg {
+    transform: rotate(-90deg);
+  }
+  .gauge-label {
+    text-align: center;
+    font-size: 10px;
+    color: #A0AEC0;
+    margin-top: 4px;
+  }
+  .gauge-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2D3748;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Quotazioni live strip */
+  .quotazioni-strip {
+    background: linear-gradient(90deg, #1B2A4A 0%, #2D4A7A 100%);
+    border-radius: 10px;
+    padding: 12px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(27,42,74,.2);
+  }
+  .quot-item {
+    text-align: center;
+  }
+  .quot-item .ql {
+    font-size: 9px;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .quot-item .qv {
+    font-size: 16px;
+    font-weight: 700;
+    color: #C9A84C;
+    margin-top: 2px;
+  }
+  .quot-item .qu {
+    font-size: 9px;
+    color: rgba(255,255,255,.3);
+  }
+  .quot-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255,255,255,.1);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 10px;
+    color: #A0AEC0;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANNOTATION OVERLAY (design notes) ─── */
+  .annotation {
+    background: #FFFFF0;
+    border: 1px solid #F6E05E;
+    border-left: 3px solid #D69E2E;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 11px;
+    color: #744210;
+    line-height: 1.5;
+  }
+  .annotation strong {
+    color: #975A16;
+  }
+  .annotation code {
+    background: rgba(214,158,46,.12);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 10px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1200px) {
+    .hero-row { grid-template-columns: repeat(3, 1fr); }
+    .area-grid { grid-template-columns: repeat(2, 1fr); }
+    .trend-grid { grid-template-columns: 1fr; }
+    .bottom-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Print */
+  @media print {
+    .header { position: relative; }
+    .annotation { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER — Navigazione principale
+     ═══════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-brand">
+    <div>
+      <div class="logo-text">A.L.M.A.G.</div>
+      <div class="logo-sub">Dashboard Direzionale</div>
+    </div>
+  </div>
+  <div class="header-nav">
+    <div class="nav-btn active">Direzionale</div>
+    <div class="nav-btn">Controlling</div>
+    <div class="nav-btn">Vendite</div>
+    <div class="nav-btn">Acquisti</div>
+    <div class="nav-btn">Magazzini</div>
+  </div>
+  <div class="header-filters">
+    <select class="filter-select">
+      <option>YTD 2026</option>
+      <option>Anno 2025</option>
+      <option>Q1 2026</option>
+    </select>
+    <select class="filter-select">
+      <option>Tutte le BU</option>
+      <option>Trasformazione</option>
+      <option>Prezzo Pieno</option>
+    </select>
+    <div class="last-update">Agg: 14/04/2026 08:15</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══ QUOTAZIONI LIVE STRIP ═══ -->
+  <div class="quotazioni-strip">
+    <div class="quot-item">
+      <div class="ql">Barra CW614N</div>
+      <div class="qv">8.700</div>
+      <div class="qu">€/t</div>
+    </div>
+    <div class="quot-divider"></div>
+    <div class="quot-item">
+      <div class="ql">Rame LME</div>
+      <div class="qv">10.973</div>
+      <div class="qu">€/t</div>
+    </div>
+    <div class="quot-divider"></div>
+    <div class="quot-item">
+      <div class="ql">Zinco LME</div>
+      <div class="qv">2.828</div>
+      <div class="qu">€/t</div>
+    </div>
+    <div class="quot-divider"></div>
+    <div class="quot-item">
+      <div class="ql">Cambio EUR/USD</div>
+      <div class="qv">1,1684</div>
+      <div class="qu"></div>
+    </div>
+    <div class="quot-divider"></div>
+    <div class="quot-item">
+      <div class="ql">Data Quotazione</div>
+      <div class="qv" style="font-size:13px; color:rgba(255,255,255,.5);">13/04/2026</div>
+      <div class="qu"></div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Quotazioni Strip:</strong> Ticker orizzontale con le quotazioni ufficiali del giorno (da sito Almag / LME). Aggiornamento automatico giornaliero. Contestualizza immediatamente il valore delle materie prime per la direzione. In Board: <code>Data View → Single Row</code> con formattazione condizionale su delta giorno precedente.
+  </div>
+
+  <!-- ═══ SEZIONE 1 — HERO KPI ═══ -->
+  <div class="section-title">
+    <span class="section-icon">1</span>
+    Indicatori Chiave
+  </div>
+
+  <div class="hero-row">
+    <!-- KPI 1 — Ricavi -->
+    <div class="hero-card">
+      <div class="kpi-label">Ricavi Totali YTD</div>
+      <div class="kpi-value">47,2<span class="kpi-unit">M€</span></div>
+      <div class="kpi-delta positive">▲ +5,8% vs AP</div>
+      <div class="kpi-sub">PP: 14,2M€ · TR: 33,0M€</div>
+    </div>
+    <!-- KPI 2 — EBITDA -->
+    <div class="hero-card">
+      <div class="kpi-label">EBITDA YTD</div>
+      <div class="kpi-value">6,1<span class="kpi-unit">M€</span></div>
+      <div class="kpi-delta positive">▲ +3,2% vs AP</div>
+      <div class="kpi-sub">Margin: 12,9%</div>
+    </div>
+    <!-- KPI 3 — PFN -->
+    <div class="hero-card">
+      <div class="kpi-label">Posizione Finanziaria Netta</div>
+      <div class="kpi-value">-18,4<span class="kpi-unit">M€</span></div>
+      <div class="kpi-delta negative">▼ +2,1M€ vs dic</div>
+      <div class="kpi-sub">PFN / EBITDA: 2,4x</div>
+    </div>
+    <!-- KPI 4 — CCN -->
+    <div class="hero-card">
+      <div class="kpi-label">Capitale Circolante Netto</div>
+      <div class="kpi-value">22,7<span class="kpi-unit">M€</span></div>
+      <div class="kpi-delta negative">▲ +1,8M€ vs AP</div>
+      <div class="kpi-sub">CCC: 87 gg</div>
+    </div>
+    <!-- KPI 5 — Raccolta Ordini -->
+    <div class="hero-card">
+      <div class="kpi-label">Raccolta Ordini YTD</div>
+      <div class="kpi-value">52,4<span class="kpi-unit">M€</span></div>
+      <div class="kpi-delta positive">▲ +8,1% vs AP</div>
+      <div class="kpi-sub">Contratti + Conferito TR</div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Hero KPI:</strong> 5 KPI card grandi in stile "executive tile". Colore navy con valore in oro ottone. Ogni card mostra: <code>Etichetta</code> → <code>Valore principale</code> → <code>Delta vs Anno Prec / periodo prec</code> → <code>Sotto-dettaglio</code>. L'ultimo KPI (Raccolta Ordini = Contratti PP + Conferito TR) è un indicatore specifico del business Almag. In Board: <code>KPI Block</code> con sparkline sottostante opzionale. Filtri globali in header (Periodo, BU) si applicano a tutta la pagina.
+  </div>
+
+  <!-- ═══ SEZIONE 2 — 4 AREE A COLPO D'OCCHIO ═══ -->
+  <div class="section-title">
+    <span class="section-icon">2</span>
+    Le Quattro Aree — Sintesi
+  </div>
+
+  <div class="area-grid">
+
+    <!-- ── COLONNA 1: CONTROLLING / FINANCE ── -->
+    <div class="area-column">
+      <div class="area-header finance">
+        <span class="area-name">⬛ Controlling & Finance</span>
+        <a class="drill-link">Vai al dettaglio →</a>
+      </div>
+      <div class="area-body">
+        <div class="mini-kpi">
+          <span class="mk-label">Utile Netto YTD</span>
+          <div class="mk-right">
+            <div class="mk-value">3,2M€</div>
+            <div class="mk-delta positive">▲ +4,7%</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">PFN / EBITDA</span>
+          <div class="mk-right">
+            <div class="mk-value">2,4x</div>
+            <div class="mk-delta positive">● OK (&lt;3x)</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Free Cash Flow YTD</span>
+          <div class="mk-right">
+            <div class="mk-value">2,8M€</div>
+            <div class="mk-delta positive">▲ +12%</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">ROE</span>
+          <div class="mk-right">
+            <div class="mk-value">8,4%</div>
+            <div class="mk-delta neutral">— stabile</div>
+          </div>
+        </div>
+        <div class="mini-chart">
+          <div class="chart-bars">
+            <div class="chart-bar" style="height:30px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:38px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:35px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:42px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:40px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:28px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:47px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:50px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:45px; background:#1B2A4A;"></div>
+            <div class="chart-bar" style="height:52px; background:#C9A84C;"></div>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:9px; color:#A0AEC0; margin-top:4px;">EBITDA mensile (ult. 10 mesi)</div>
+      </div>
+    </div>
+
+    <!-- ── COLONNA 2: VENDITE ── -->
+    <div class="area-column">
+      <div class="area-header vendite">
+        <span class="area-name">🟡 Vendite</span>
+        <a class="drill-link">Vai al dettaglio →</a>
+      </div>
+      <div class="area-body">
+        <div class="mini-kpi">
+          <span class="mk-label">Fatturato YTD</span>
+          <div class="mk-right">
+            <div class="mk-value">47,2M€</div>
+            <div class="mk-delta positive">▲ +5,8%</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Spedito YTD</span>
+          <div class="mk-right">
+            <div class="mk-value">18.420 t</div>
+            <div class="mk-delta positive">▲ +3,1%</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Spedito medio/giorno</span>
+          <div class="mk-right">
+            <div class="mk-value">268 t</div>
+            <div class="mk-delta neutral">gg lav: 68,7</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">DSO (gg medi incasso)</span>
+          <div class="mk-right">
+            <div class="mk-value">72 gg</div>
+            <div class="mk-delta negative">▲ +5 gg vs AP</div>
+          </div>
+        </div>
+        <div class="mini-chart">
+          <div class="chart-bars">
+            <div class="chart-bar" style="height:25px; background:rgba(201,168,76,.3); width:20px;"></div>
+            <div class="chart-bar" style="height:35px; background:rgba(201,168,76,.3); width:20px;"></div>
+            <div class="chart-bar" style="height:32px; background:rgba(201,168,76,.3); width:20px;"></div>
+            <div class="chart-bar" style="height:28px; background:rgba(201,168,76,.4); width:20px;"></div>
+            <div class="chart-bar" style="height:45px; background:#C9A84C; width:20px;"></div>
+          </div>
+          <div style="position:absolute; bottom:4px; font-size:9px; color:#A0AEC0; display:flex; gap:12px;">
+            <span>2022</span><span>2023</span><span>2024</span><span>2025</span><span style="color:#C9A84C; font-weight:600;">2026</span>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:9px; color:#A0AEC0; margin-top:4px;">Fatturato annuo (YTD normalizzato)</div>
+      </div>
+    </div>
+
+    <!-- ── COLONNA 3: ACQUISTI ── -->
+    <div class="area-column">
+      <div class="area-header acquisti">
+        <span class="area-name">🔵 Acquisti</span>
+        <a class="drill-link">Vai al dettaglio →</a>
+      </div>
+      <div class="area-body">
+        <div class="mini-kpi">
+          <span class="mk-label">Ordinato Acquisti YTD</span>
+          <div class="mk-right">
+            <div class="mk-value">6,8M€</div>
+            <div class="mk-delta positive">▼ -2,3%</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Budget Investimenti</span>
+          <div class="mk-right">
+            <div class="mk-value">3,2M€</div>
+            <div class="mk-delta neutral">di 10M€ budget</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Impegni aperti (OdA)</span>
+          <div class="mk-right">
+            <div class="mk-value">4,1M€</div>
+            <div class="mk-delta neutral">—</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Δ Prezzo MP vs Rif.</span>
+          <div class="mk-right">
+            <div class="mk-value">+1,2%</div>
+            <div class="mk-delta negative">sopra riferimento</div>
+          </div>
+        </div>
+        <!-- Budget Investimenti gauge -->
+        <div class="gauge-container">
+          <div class="gauge">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#EDF2F7" stroke-width="8"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#4299E1" stroke-width="8"
+                      stroke-dasharray="80 251" stroke-linecap="round"/>
+            </svg>
+            <div class="gauge-value">32%</div>
+          </div>
+          <div style="font-size:10px; color:#718096; line-height:1.6;">
+            <div>Speso: <strong>3,2M€</strong></div>
+            <div>Budget: <strong>10,0M€</strong></div>
+            <div>Residuo: <strong>6,8M€</strong></div>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:9px; color:#A0AEC0;">Avanzamento Budget Investimenti</div>
+      </div>
+    </div>
+
+    <!-- ── COLONNA 4: MAGAZZINI ── -->
+    <div class="area-column">
+      <div class="area-header magazzini">
+        <span class="area-name">🟢 Magazzini</span>
+        <a class="drill-link">Vai al dettaglio →</a>
+      </div>
+      <div class="area-body">
+        <div class="mini-kpi">
+          <span class="mk-label">Giacenze Totali</span>
+          <div class="mk-right">
+            <div class="mk-value">24.800 t</div>
+            <div class="mk-delta negative">▲ +3,2% vs mese prec</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Valore Magazzino (LIFO)</span>
+          <div class="mk-right">
+            <div class="mk-value">38,5M€</div>
+            <div class="mk-delta neutral">Corrente: 42,1M€</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">DIO (gg rotazione)</span>
+          <div class="mk-right">
+            <div class="mk-value">94 gg</div>
+            <div class="mk-delta negative">▲ +8 gg vs AP</div>
+          </div>
+        </div>
+        <div class="mini-kpi">
+          <span class="mk-label">Magazzino Ricambi</span>
+          <div class="mk-right">
+            <div class="mk-value">7,1M€</div>
+            <div class="mk-delta negative">▲ +0,3M€ vs obiettivo</div>
+          </div>
+        </div>
+        <div class="mini-chart" style="height:auto; padding:10px 14px; background:transparent; border:none;">
+          <div style="width:100%;">
+            <div style="display:flex; justify-content:space-between; font-size:9px; color:#A0AEC0; margin-bottom:4px;">
+              <span>Monte Metalli</span><span style="font-weight:600; color:#2D3748;">12.400 t</span>
+            </div>
+            <div style="background:#EDF2F7; border-radius:4px; height:14px; overflow:hidden; display:flex;">
+              <div style="width:65%; background:#38A169; border-radius:4px 0 0 4px;" title="Almag"></div>
+              <div style="width:35%; background:#C9A84C;" title="Cliente (c/trasf)"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:8px; color:#A0AEC0; margin-top:3px;">
+              <span>🟢 Almag: 8.060 t</span><span>🟡 Cliente: 4.340 t</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Aree a Colpo d'Occhio:</strong> 4 colonne parallele, una per area. Ogni colonna ha: <code>Header colorato</code> (con link drill-down alla dashboard operativa) → <code>4 KPI sintetici</code> → <code>Mini-chart contestuale</code>. I colori delle aree creano un sistema visivo coerente in tutta la piattaforma Board:
+    <strong>Navy</strong> = Controlling, <strong>Oro</strong> = Vendite, <strong>Blu</strong> = Acquisti, <strong>Verde</strong> = Magazzini.
+    Il gauge del Budget Investimenti (area Acquisti) dà visibilità immediata alla direzione sullo stato di avanzamento degli investimenti vs budget approvato (da <code>zbudg_inv</code>, <code>kob1</code>, <code>kob2</code>).
+    Il Monte Metalli (area Magazzini) è una barra stacked che separa la proprietà Almag dal metallo conferito dai clienti.
+  </div>
+
+  <!-- ═══ SEZIONE 3 — TREND MULTI-ANNO ═══ -->
+  <div class="section-title">
+    <span class="section-icon">3</span>
+    Andamento Pluriennale
+  </div>
+
+  <div class="trend-grid">
+    <!-- TREND 1 — Ricavi + EBITDA multi-anno -->
+    <div class="trend-card">
+      <div class="tc-title">Ricavi & EBITDA — Trend 10 anni</div>
+      <div class="trend-chart-placeholder">
+        <svg width="100%" height="140" viewBox="0 0 500 140" preserveAspectRatio="none">
+          <!-- Bar chart - Ricavi -->
+          <rect x="20"  y="70" width="35" height="60" rx="3" fill="rgba(27,42,74,.15)"/>
+          <rect x="65"  y="55" width="35" height="75" rx="3" fill="rgba(27,42,74,.18)"/>
+          <rect x="110" y="60" width="35" height="70" rx="3" fill="rgba(27,42,74,.18)"/>
+          <rect x="155" y="45" width="35" height="85" rx="3" fill="rgba(27,42,74,.2)"/>
+          <rect x="200" y="50" width="35" height="80" rx="3" fill="rgba(27,42,74,.22)"/>
+          <rect x="245" y="35" width="35" height="95" rx="3" fill="rgba(27,42,74,.25)"/>
+          <rect x="290" y="40" width="35" height="90" rx="3" fill="rgba(27,42,74,.25)"/>
+          <rect x="335" y="25" width="35" height="105" rx="3" fill="rgba(27,42,74,.3)"/>
+          <rect x="380" y="20" width="35" height="110" rx="3" fill="rgba(27,42,74,.35)"/>
+          <rect x="425" y="15" width="35" height="70" rx="3" fill="#1B2A4A"/>
+          <!-- Line overlay - EBITDA margin -->
+          <polyline points="37,110 82,100 127,103 172,92 217,95 262,82 307,85 352,72 397,68 442,65"
+                    fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="442" cy="65" r="4" fill="#C9A84C"/>
+        </svg>
+        <div style="position:absolute; bottom:6px; display:flex; gap:16px; font-size:9px; color:#A0AEC0;">
+          <span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span>
+          <span>2022</span><span>2023</span><span>2024</span><span>2025</span><span style="color:#1B2A4A; font-weight:700;">2026 YTD</span>
+        </div>
+        <div style="position:absolute; top:6px; right:12px; display:flex; gap:12px; font-size:9px;">
+          <span style="color:#1B2A4A;">■ Ricavi</span>
+          <span style="color:#C9A84C;">— EBITDA Margin %</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREND 2 — PFN -->
+    <div class="trend-card">
+      <div class="tc-title">PFN — Evoluzione mensile</div>
+      <div class="trend-chart-placeholder">
+        <svg width="100%" height="130" viewBox="0 0 200 130" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pfnGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E53E3E" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#E53E3E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10,50 L30,55 L50,48 L70,60 L90,58 L110,65 L130,62 L150,70 L170,68 L190,72"
+                fill="none" stroke="#E53E3E" stroke-width="2"/>
+          <path d="M10,50 L30,55 L50,48 L70,60 L90,58 L110,65 L130,62 L150,70 L170,68 L190,72 L190,120 L10,120 Z"
+                fill="url(#pfnGrad)"/>
+          <!-- Target line -->
+          <line x1="10" y1="55" x2="190" y2="55" stroke="#A0AEC0" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="192" y="58" font-size="7" fill="#A0AEC0">target</text>
+        </svg>
+        <div class="chart-type">Area chart + Target line</div>
+      </div>
+    </div>
+
+    <!-- TREND 3 — Circolante waterfall -->
+    <div class="trend-card">
+      <div class="tc-title">Circolante — Composizione</div>
+      <div class="trend-chart-placeholder">
+        <svg width="100%" height="130" viewBox="0 0 220 130" preserveAspectRatio="none">
+          <!-- Waterfall bars -->
+          <rect x="15" y="30" width="30" height="80" rx="2" fill="#38A169" opacity=".7"/>
+          <text x="30" y="25" font-size="7" fill="#38A169" text-anchor="middle">Crediti</text>
+
+          <rect x="55" y="50" width="30" height="60" rx="2" fill="#C9A84C" opacity=".7"/>
+          <text x="70" y="45" font-size="7" fill="#C9A84C" text-anchor="middle">Magaz.</text>
+
+          <rect x="95" y="65" width="30" height="45" rx="2" fill="#E53E3E" opacity=".7"/>
+          <text x="110" y="60" font-size="7" fill="#E53E3E" text-anchor="middle">Fornitori</text>
+
+          <rect x="140" y="30" width="3" height="80" fill="#A0AEC0"/>
+
+          <rect x="155" y="40" width="30" height="70" rx="2" fill="#1B2A4A"/>
+          <text x="170" y="35" font-size="7" fill="#1B2A4A" text-anchor="middle">CCN</text>
+        </svg>
+        <div class="chart-type">Waterfall / Stacked</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Trend Pluriennali:</strong> Layout 2:1:1.
+    <strong>Grafico principale (2/4)</strong>: Combo chart barre (Ricavi) + linea (EBITDA Margin %) su 10 anni di storico (come richiesto dagli utenti vendite). YTD ultimo anno evidenziato.
+    <strong>PFN (1/4)</strong>: Area chart con linea target. Visualizza il debito finanziario netto con trend mensile e soglia di riferimento.
+    <strong>Circolante (1/4)</strong>: Waterfall che scompone il CCN in Crediti, Magazzino, Debiti verso fornitori → risultato CCN. In Board: <code>Chart Block</code> con drill-down su click per passare alle dashboard operative.
+  </div>
+
+  <!-- ═══ SEZIONE 4 — TABELLE OPERATIVE ═══ -->
+  <div class="section-title">
+    <span class="section-icon">4</span>
+    Cruscotti Operativi Sintetici
+  </div>
+
+  <div class="bottom-grid">
+    <!-- TABELLA 1 — Aging Crediti -->
+    <div class="bottom-card">
+      <div class="bc-title">
+        <span>Aging Crediti</span>
+        <span style="font-size:9px; color:#A0AEC0;">DSO: 72 gg</span>
+      </div>
+      <table class="table-mini">
+        <thead>
+          <tr><th>Fascia</th><th style="text-align:right;">Importo</th><th style="text-align:right;">%</th><th>Stato</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A scadere</td>
+            <td class="val">8,2M€</td>
+            <td class="val">52%</td>
+            <td><span class="alert-dot green"></span></td>
+          </tr>
+          <tr>
+            <td>0-30 gg scaduto</td>
+            <td class="val">4,1M€</td>
+            <td class="val">26%</td>
+            <td><span class="alert-dot green"></span></td>
+          </tr>
+          <tr>
+            <td>31-60 gg</td>
+            <td class="val">1,9M€</td>
+            <td class="val">12%</td>
+            <td><span class="alert-dot amber"></span></td>
+          </tr>
+          <tr>
+            <td>61-90 gg</td>
+            <td class="val">0,8M€</td>
+            <td class="val">5%</td>
+            <td><span class="alert-dot amber"></span></td>
+          </tr>
+          <tr>
+            <td>&gt;90 gg</td>
+            <td class="val">0,7M€</td>
+            <td class="val">5%</td>
+            <td><span class="alert-dot red"></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:9px; color:#A0AEC0; margin-top:8px;">Split: Riba · Rimessa Diretta · Estero</div>
+    </div>
+
+    <!-- TABELLA 2 — Contratti & Rotazione -->
+    <div class="bottom-card">
+      <div class="bc-title">
+        <span>Contratti Vendita — Sintesi</span>
+      </div>
+      <table class="table-mini">
+        <thead>
+          <tr><th>Indicatore</th><th style="text-align:right;">Valore</th><th>Stato</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contratti aperti PP</td>
+            <td class="val">142</td>
+            <td><span class="alert-dot green"></span></td>
+          </tr>
+          <tr>
+            <td>Valore residuo</td>
+            <td class="val">12,4M€</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Età media contratto</td>
+            <td class="val">68 gg</td>
+            <td><span class="alert-dot green"></span></td>
+          </tr>
+          <tr>
+            <td>Contratti &gt;90 gg</td>
+            <td class="val">18</td>
+            <td><span class="alert-dot red"></span></td>
+          </tr>
+          <tr>
+            <td>Δ Prezzo barra vs ZPOT</td>
+            <td class="val">+0,8%</td>
+            <td><span class="alert-dot green"></span></td>
+          </tr>
+          <tr>
+            <td>Erosione contratti</td>
+            <td class="val">3 alert</td>
+            <td><span class="alert-dot amber"></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:9px; color:#A0AEC0; margin-top:8px;">Monitoraggio concessioni commerciali</div>
+    </div>
+
+    <!-- TABELLA 3 — Investimenti -->
+    <div class="bottom-card">
+      <div class="bc-title">
+        <span>Budget Investimenti</span>
+        <span style="font-size:9px; color:#A0AEC0;">da zbudg_inv / kob1 / kob2</span>
+      </div>
+      <table class="table-mini">
+        <thead>
+          <tr><th>Categoria</th><th style="text-align:right;">Budget</th><th style="text-align:right;">Speso</th><th style="text-align:right;">%</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Predittiva</td>
+            <td class="val">3,0M€</td>
+            <td class="val">0,9M€</td>
+            <td class="val">30%</td>
+          </tr>
+          <tr>
+            <td>Struttura</td>
+            <td class="val">4,0M€</td>
+            <td class="val">1,2M€</td>
+            <td class="val">30%</td>
+          </tr>
+          <tr>
+            <td>Sicurezza</td>
+            <td class="val">1,5M€</td>
+            <td class="val">0,6M€</td>
+            <td class="val">40%</td>
+          </tr>
+          <tr>
+            <td>Qualità</td>
+            <td class="val">1,5M€</td>
+            <td class="val">0,5M€</td>
+            <td class="val">33%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; font-size:10px; color:#4A5568;">
+        <span>Totale Budget: <strong>10,0M€</strong></span>
+        <span>Impegni aperti: <strong>4,1M€</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Cruscotti Sintetici:</strong> 3 tabelle di "allerta" per la direzione.
+    <strong>Aging Crediti:</strong> Breaks per fascia temporale con semaforo. Split per tipologia (Riba/Rimessa/Estero) disponibile come filtro o drill. Collegato al DSO nel hero.
+    <strong>Contratti Vendita:</strong> Focus su rotazione e concessioni commerciali (richiesta specifica di Parmiani). Alert su contratti &gt;90gg e erosione. Il Δ prezzo barra vs ZPOT è l'indicatore cardine citato nella mail di Parmiani.
+    <strong>Budget Investimenti:</strong> Tabella con 4 categorie (Predittiva, Struttura, Sicurezza, Qualità) — da assessment con Alghisi. Confronto Budget vs Speso (EM da kob1) con impegni aperti (kob2). Dimensione "responsabile" da aggiungere anche se non nativa SAP.
+  </div>
+
+  <!-- ═══ SEZIONE 5 — SPLIT DIMENSIONALI ═══ -->
+  <div class="section-title">
+    <span class="section-icon">5</span>
+    Scomposizioni Dimensionali
+  </div>
+
+  <div class="bottom-grid">
+    <!-- SPLIT 1 — TR vs PP -->
+    <div class="bottom-card">
+      <div class="bc-title"><span>Ricavi per Business Line</span></div>
+      <div style="display:flex; gap:20px; align-items:center; padding:10px 0;">
+        <!-- Donut placeholder -->
+        <div style="position:relative; width:110px; height:110px; flex-shrink:0;">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="45" fill="none" stroke="#EDF2F7" stroke-width="12"/>
+            <circle cx="55" cy="55" r="45" fill="none" stroke="#C9A84C" stroke-width="12"
+                    stroke-dasharray="198 283" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+            <circle cx="55" cy="55" r="45" fill="none" stroke="#1B2A4A" stroke-width="12"
+                    stroke-dasharray="85 283" stroke-dashoffset="-198" transform="rotate(-90 55 55)"/>
+          </svg>
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+            <div style="font-size:16px; font-weight:700; color:#2D3748;">47,2</div>
+            <div style="font-size:8px; color:#A0AEC0;">M€</div>
+          </div>
+        </div>
+        <div style="font-size:11px; line-height:2;">
+          <div><span style="color:#C9A84C;">■</span> Trasformazione: <strong>33,0M€</strong> (70%)</div>
+          <div><span style="color:#1B2A4A;">■</span> Prezzo Pieno: <strong>14,2M€</strong> (30%)</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #F0F4F8; padding-top:10px; font-size:11px; display:flex; justify-content:space-between;">
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:#A0AEC0;">Italia</div>
+          <div style="font-weight:600;">28,3M€</div>
+          <div style="font-size:9px; color:#A0AEC0;">60%</div>
+        </div>
+        <div style="width:1px; background:#F0F4F8;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:#A0AEC0;">Estero</div>
+          <div style="font-weight:600;">18,9M€</div>
+          <div style="font-size:9px; color:#A0AEC0;">40%</div>
+        </div>
+        <div style="width:1px; background:#F0F4F8;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:#A0AEC0;">Piena</div>
+          <div style="font-weight:600;">34,0M€</div>
+          <div style="font-size:9px; color:#A0AEC0;">72%</div>
+        </div>
+        <div style="width:1px; background:#F0F4F8;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:9px; color:#A0AEC0;">Forata</div>
+          <div style="font-weight:600;">13,2M€</div>
+          <div style="font-size:9px; color:#A0AEC0;">28%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPLIT 2 — Margine Metallo -->
+    <div class="bottom-card">
+      <div class="bc-title"><span>Margine Metallo & Isteresi</span></div>
+      <div style="padding:8px 0;">
+        <div class="mini-kpi" style="border:none; padding:6px 0;">
+          <span class="mk-label">Margine Metallo YTD</span>
+          <div class="mk-right">
+            <div class="mk-value" style="font-size:20px;">2,4M€</div>
+            <div class="mk-delta positive">▲ +6,3%</div>
+          </div>
+        </div>
+        <div class="mini-kpi" style="border:none; padding:6px 0;">
+          <span class="mk-label">Isteresi Vendita</span>
+          <div class="mk-right">
+            <div class="mk-value" style="font-size:16px;">+480K€</div>
+            <div class="mk-delta positive">favorevole</div>
+          </div>
+        </div>
+        <div class="mini-kpi" style="border:none; padding:6px 0;">
+          <span class="mk-label">Isteresi Acquisto</span>
+          <div class="mk-right">
+            <div class="mk-value" style="font-size:16px;">-120K€</div>
+            <div class="mk-delta negative">sfavorevole</div>
+          </div>
+        </div>
+        <div class="mini-kpi" style="border:none; padding:6px 0;">
+          <span class="mk-label">Minor Calo</span>
+          <div class="mk-right">
+            <div class="mk-value" style="font-size:16px;">+210K€</div>
+            <div class="mk-delta positive">▲</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:9px; color:#A0AEC0; border-top:1px solid #F0F4F8; padding-top:8px;">
+        Scomponibile per: Cliente · PF · TR/PP
+      </div>
+    </div>
+
+    <!-- SPLIT 3 — Costi / OPEX -->
+    <div class="bottom-card">
+      <div class="bc-title"><span>Incidenza Costi su Ricavi</span></div>
+      <!-- Horizontal bar chart -->
+      <div style="padding:8px 0;">
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#718096; margin-bottom:3px;">
+            <span>Costo Venduto (COGS)</span><span style="font-weight:600; color:#2D3748;">72,4%</span>
+          </div>
+          <div style="background:#EDF2F7; border-radius:4px; height:10px; overflow:hidden;">
+            <div style="width:72.4%; background:#1B2A4A; height:100%; border-radius:4px;"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#718096; margin-bottom:3px;">
+            <span>Energia</span><span style="font-weight:600; color:#2D3748;">6,8%</span>
+          </div>
+          <div style="background:#EDF2F7; border-radius:4px; height:10px; overflow:hidden;">
+            <div style="width:34%; background:#D69E2E; height:100%; border-radius:4px;"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#718096; margin-bottom:3px;">
+            <span>Manutenzione</span><span style="font-weight:600; color:#2D3748;">3,2%</span>
+          </div>
+          <div style="background:#EDF2F7; border-radius:4px; height:10px; overflow:hidden;">
+            <div style="width:16%; background:#4299E1; height:100%; border-radius:4px;"></div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#718096; margin-bottom:3px;">
+            <span>Personale</span><span style="font-weight:600; color:#2D3748;">8,1%</span>
+          </div>
+          <div style="background:#EDF2F7; border-radius:4px; height:10px; overflow:hidden;">
+            <div style="width:40.5%; background:#38A169; height:100%; border-radius:4px;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:#718096; margin-bottom:3px;">
+            <span>Servizi e indiretti</span><span style="font-weight:600; color:#2D3748;">4,5%</span>
+          </div>
+          <div style="background:#EDF2F7; border-radius:4px; height:10px; overflow:hidden;">
+            <div style="width:22.5%; background:#A0AEC0; height:100%; border-radius:4px;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:9px; color:#A0AEC0; border-top:1px solid #F0F4F8; padding-top:8px;">
+        OPEX totale: 95,0% → EBIT Margin: 5,0%
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>📌 Design Note — Scomposizioni Dimensionali:</strong>
+    <strong>Ricavi per Business Line:</strong> Donut chart TR/PP + sotto-split Italia/Estero e Piena/Forata. Sono le 3 dimensioni trasversali più richieste dalla direzione. In Board: <code>Pie/Donut Chart</code> con filtro click-through.
+    <strong>Margine Metallo & Isteresi:</strong> KPI verticali con i 4 componenti del margine metallico (Margine Metallo, Isteresi Vendita, Isteresi Acquisto, Minor Calo). Ogni voce drill-down per Cliente/PF/BU dalla dashboard Controlling.
+    <strong>Incidenza Costi:</strong> Horizontal bar chart con le principali voci di costo come % sui ricavi (Livello 3 del CE). Alert su Energia (voce volatile) e Personale.
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    ALMAG S.p.A. — Dashboard Direzionale — Mockup di Alto Livello — Progetto Board 2026<br>
+    Documento generato a supporto dell'assessment · Regesta Group
+  </div>
+
+</div>
+
+</body>
+</html>
